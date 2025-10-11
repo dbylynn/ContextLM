@@ -100,6 +100,7 @@ def evaluate_openwebtext(gpt2_model, device, openwebtext_data_dir, eff_block_siz
             output = gpt2_model(X, labels=X)
             lm_nll += output.lm_loss.item()
 
+    num_batches = valid_samples // batch_size
     avg_nll = lm_nll / num_batches
 
     ppl = math.exp(avg_nll)
@@ -144,7 +145,7 @@ def main(cfg):
     device = "cuda" if torch.cuda.is_available() else "cpu"
 
     # load tokenizer
-    tokenizer = AutoTokenizer.from_pretrained(cfg.base_model, use_fast=False)
+    tokenizer = AutoTokenizer.from_pretrained('gpt2', use_fast=False)
     tokenizer.pad_token = tokenizer.eos_token
 
     if cfg.save_result:
